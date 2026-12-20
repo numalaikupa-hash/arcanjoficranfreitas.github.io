@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tet">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Galeria</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@200;300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+
+  <!-- ===== LOGIN ===== -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-glow"></div>
+    <div class="login-particles">
+      <span class="particle p1"></span>
+      <span class="particle p2"></span>
+      <span class="particle p3"></span>
+    </div>
+    <div class="login-box">
+      <div class="login-icon">🔐</div>
+      <h1>Panel Admin</h1>
+      <p>Hatama password atu tama ba galeria</p>
+      <div class="input-wrap">
+        <input type="password" id="passwordInput" placeholder="Password..." />
+        <span class="input-icon">✦</span>
+      </div>
+      <button class="enter-btn login-submit" id="loginBtn">
+        <span>Tama</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </button>
+      <p class="login-error" id="loginError">Password sala!</p>
+      <a href="index.html" class="admin-link">← Fila ba Galeria</a>
+    </div>
+  </section>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section class="admin-dashboard" id="adminDashboard" style="display:none;">
+    <header class="admin-header">
+      <div class="admin-title">
+        <span class="badge">✦ Panel Admin ✦</span>
+        <h1>Tama ba Galeria</h1>
+      </div>
+      <div class="admin-actions">
+        <a href="index.html" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M11 18l-6-6 6-6"/>
+          </svg>
+          <span>Haree Galeria</span>
+        </a>
+        <button class="back-btn" id="logoutBtn">
+          <span>Sai</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Estatístika -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-icon">📷</span>
+        <span class="stat-num" id="statFoto">0</span>
+        <span class="stat-label">Foto</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🎬</span>
+        <span class="stat-num" id="statVideo">0</span>
+        <span class="stat-label">Video</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">💾</span>
+        <span class="stat-num" id="statSize">0 MB</span>
+        <span class="stat-label">Espasu</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">⚡</span>
+        <span class="stat-num" id="statMax">5 GB</span>
+        <span class="stat-label">Limite</span>
+      </div>
+    </div>
+
+    <!-- Barra progress storage -->
+    <div class="storage-bar-wrap">
+      <div class="storage-bar">
+        <div class="storage-fill" id="storageFill"></div>
+      </div>
+      <p class="storage-text" id="storageText">0 MB / 5 GB</p>
+    </div>
+
+    <!-- Upload Foto -->
+    <div class="admin-panel">
+      <div class="panel-header">
+        <span class="panel-icon">📷</span>
+        <div>
+          <h2>Upload Foto</h2>
+          <p>Memoria nebe ita hakrak tau</p>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropFoto">
+        <div class="dropzone-content">
+          <span class="dropzone-icon">🖼️</span>
+          <p><strong>atu upload foto iha ne'e</strong> ka klik atu hili</p>
+          <span class="dropzone-hint">JPG, PNG, WEBP</span>
+        </div>
+        <input type="file" id="uploadFoto" accept="image/*" multiple hidden />
+      </div>
+
+      <div class="preview-row" id="previewFoto"></div>
+
+      <button class="enter-btn upload-btn" id="btnUploadFoto">
+        <span>Upload Foto</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12l7-7 7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Upload Video -->
+    <div class="admin-panel">
+      <div class="panel-header">
+        <span class="panel-icon">🎬</span>
+        <div>
+          <h2>Upload Video</h2>
+          <p>atu upload video iha ne'e</p>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropVideo">
+        <div class="dropzone-content">
+          <span class="dropzone-icon">🎥</span>
+          <p><strong>atu upload video iha  ne'e</strong> ka klik atu hili</p>
+          <span class="dropzone-hint">MP4, WEBM</span>
+        </div>
+        <input type="file" id="uploadVideo" accept="video/*" multiple hidden />
+      </div>
+
+      <div class="preview-row" id="previewVideo"></div>
+
+      <button class="enter-btn upload-btn" id="btnUploadVideo">
+        <span>Upload Video</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12l7-7 7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Konteúdu Rai -->
+    <div class="admin-panel">
+      <div class="panel-header">
+        <span class="panel-icon">📋</span>
+        <div>
+          <h2>Rai tiha ona</h2>
+          <p>Klik 🔄 atu ganti · Klik ✕ atu hasai</p>
+        </div>
+      </div>
+
+      <h3 class="list-title">Foto</h3>
+      <div id="adminListFoto" class="admin-list"></div>
+
+      <h3 class="list-title">Video</h3>
+      <div id="adminListVideo" class="admin-list"></div>
+    </div>
+  </section>
+
+  <script src="admin.js"></script>
+</body>
+</html>

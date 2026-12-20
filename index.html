@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tet">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeria Foto & Video</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@200;300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Efek Kupu-kupu -->
+  <div class="butterfly-container" id="butterflyContainer"></div>
+
+  <!-- ===== PÁJINA XAR-MATA ===== -->
+  <section class="landing" id="landing">
+    <div class="landing-glow"></div>
+    <div class="landing-particles">
+      <span class="particle p1"></span>
+      <span class="particle p2"></span>
+      <span class="particle p3"></span>
+      <span class="particle p4"></span>
+      <span class="particle p5"></span>
+    </div>
+    <div class="landing-content">
+      <span class="badge">✦ Memória ✦</span>
+      <h1>Bemvindu</h1>
+      <p>Memoria ne'ebe ita halao<br>No sei kontinua .</p>
+
+      <div class="choice-buttons">
+        <button class="enter-btn" id="enterFotoBtn">
+          <span class="btn-icon">📷</span>
+          <span>Haree Foto</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+        <button class="enter-btn" id="enterVideoBtn">
+          <span class="btn-icon">🎬</span>
+          <span>Haree Video</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <a href="admin.html" class="admin-link">🔐 Tama Admin</a>
+    </div>
+    <div class="landing-deco">
+      <div class="circle c1"></div>
+      <div class="circle c2"></div>
+      <div class="circle c3"></div>
+      <div class="circle c4"></div>
+    </div>
+  </section>
+
+  <!-- ===== KONTEÚDU PRINSIPÁL ===== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Foto -->
+    <section class="section" id="fotoSection">
+      <button class="back-btn" id="backFromFoto">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M11 18l-6-6 6-6"/>
+        </svg>
+        <span>Fila</span>
+      </button>
+
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Foto</h2>
+        <div class="divider"></div>
+        <p>Memoria ne'ebe ita hamutuk</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <p class="empty-msg" id="emptyFoto">Seidauk iha foto. Upload liu husi pájina Admin.</p>
+    </section>
+
+    <!-- Video -->
+    <section class="section" id="videoSection">
+      <button class="back-btn" id="backFromVideo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M11 18l-6-6 6-6"/>
+        </svg>
+        <span>Fila</span>
+      </button>
+
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Video</h2>
+        <div class="divider"></div>
+        <p>Istória ne'ebé nunka atu lakon</p>
+      </div>
+      <div class="video-gallery" id="videoGallery"></div>
+      <p class="empty-msg" id="emptyVideo">Seidauk iha video. Upload liu husi pájina Admin.</p>
+    </section>
+
+    <footer>
+      <p>© 2025 · Halo ho domin ❤️</p>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="close" id="close">&times;</span>
+    <img id="lightbox-img" src="" alt="Foto boot" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
